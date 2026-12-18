@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#191b1c">
+<title>RQ Tintas | Cores e Acabamentos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--dark:#191b1c;
+--dark2:#242729;
+--cream:#f0efe9;
+--lime:#d8ef76;
+--muted:#a2a39e;
+--orange:#bd795a;
+--font:'DM Sans',sans-serif;
+--display:'Manrope',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:white;font-family:var(--font);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{width:100%;height:100%;object-fit:cover;display:block}
+.wrap{width:88%;max-width:1420px;margin:auto}
+.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--lime)}
+.reveal{opacity:0;transform:translateY(22px);transition:.8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.12s}.d2{transition-delay:.22s}
+button{font:inherit}
+
+/* HEADER */
+header{
+position:absolute;z-index:10;top:0;width:100%;
+padding:23px 6%;display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #ffffff25
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-2px;color:var(--lime)}
+.logo-name{font-size:14px;font-weight:700;letter-spacing:.5px}
+.logo-name span{font-weight:400;color:#aaa}
+.nav{display:flex;align-items:center;gap:30px;font-size:11px}
+.nav a{color:#ddd;transition:.3s}
+.nav a:hover{color:var(--lime)}
+.nav .nav-cta{background:var(--lime);color:var(--dark);padding:12px 18px}
+.menu{display:none;background:none;color:white;border:0;font-size:24px}
+
+/* HERO */
+.hero{height:790px;min-height:680px;max-height:95vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{
+position:absolute;inset:0;
+background:linear-gradient(90deg,#151718e8 0%,#1517189c 48%,#15171818 100%),linear-gradient(0deg,#1517188c,transparent 65%),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90') center/cover;
+animation:zoom 1.5s ease both
+}
+@keyframes zoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+.hero-inner{position:relative;width:88%;max-width:1420px;margin:auto;padding-top:55px}
+.hero-topline{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:2px;margin-bottom:28px}
+.live{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 5px #d8ef7625;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #d8ef7600}}
+.hero h1{font-family:var(--display);font-size:clamp(58px,7.2vw,96px);line-height:.98;letter-spacing:-5px;font-weight:700;max-width:760px}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1px white}
+.hero h1 .lime{color:var(--lime)}
+.hero-bottom{display:flex;align-items:center;gap:55px;margin-top:30px}
+.hero-bottom p{font-size:13px;line-height:1.8;color:#ddd;max-width:290px}
+.hero-button{display:inline-flex;align-items:center;gap:24px;border:1px solid #ffffff80;padding:14px 18px;font-size:10px;letter-spacing:1px;text-transform:uppercase;transition:.3s}
+.hero-button:hover{background:var(--lime);color:var(--dark);border-color:var(--lime)}
+.hero-button b{font-size:17px}
+.hero-side{position:absolute;right:5%;top:43%;writing-mode:vertical-rl;font-size:9px;letter-spacing:2px;color:#ddd}
+.hero-side span{color:var(--lime)}
+.hero-sticker{position:absolute;right:12%;bottom:11%;width:88px;height:88px;background:var(--lime);color:var(--dark);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;transform:rotate(-10deg);animation:float 4s ease-in-out infinite}
+.hero-sticker strong{font-size:26px;letter-spacing:-2px}
+.hero-sticker small{font-size:8px;letter-spacing:1px;text-transform:uppercase}
+@keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}
+.hero-index{position:absolute;bottom:25px;left:6%;font-size:9px;letter-spacing:2px}
+
+/* PALETA */
+.palette{height:9px;display:flex}
+.palette span{flex:1}
+.palette span:nth-child(1){background:#e5a18e}
+.palette span:nth-child(2){background:#d8ef76}
+.palette span:nth-child(3){background:#738cff}
+.palette span:nth-child(4){background:#e6d9c6}
+.palette span:nth-child(5){background:#ed7897}
+.palette span:nth-child(6){background:#a4b6a1}
+.palette span:nth-child(7){background:#d8a64f}
+
+/* INTRODUÇÃO */
+.intro{padding:105px 0;background:var(--cream);color:var(--dark)}
+.intro-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:9%}
+.intro .eyebrow:before{background:var(--orange)}
+.intro-big{font-family:var(--display);font-size:clamp(38px,4.5vw,59px);line-height:1.03;letter-spacing:-2.8px;margin-top:28px;font-weight:700}
+.intro-big span{color:#9c9d96}
+.intro-copy{padding-top:48px}
+.intro-copy h3{font-size:22px;line-height:1.4;font-weight:500;max-width:570px;letter-spacing:-.5px}
+.intro-copy p{font-size:13px;line-height:1.9;color:#70716c;max-width:440px;margin-top:18px}
+.intro-bottom{display:flex;align-items:center;gap:18px;margin-top:30px}
+.intro-bottom strong{font-size:30px;letter-spacing:-2px}
+.intro-bottom span{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#777;line-height:1.7}
+
+/* GALERIA */
+.experience{padding:100px 0 110px;background:var(--dark2)}
+.exp-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:42px}
+.exp-heading h2{font-family:var(--display);font-size:clamp(36px,5vw,65px);line-height:1;letter-spacing:-3px;margin-top:23px}
+.exp-heading h2 span{color:var(--lime)}
+.exp-heading p{font-size:12px;line-height:1.8;color:#aaa;max-width:230px}
+.exp-grid{display:grid;grid-template-columns:1.1fr .8fr 1fr;grid-template-rows:270px 230px;gap:12px}
+.exp-photo{position:relative;overflow:hidden;background:#333}
+.exp-photo img{transition:transform .9s}
+.exp-photo:hover img{transform:scale(1.06)}
+.exp-photo:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0009)}
+.exp-photo:nth-child(1){grid-row:span 2}
+.exp-photo:nth-child(2){grid-column:2;grid-row:1}
+.exp-photo:nth-child(3){grid-column:3;grid-row:span 2}
+.exp-photo:nth-child(4){grid-column:2;grid-row:2}
+.photo-label{position:absolute;z-index:2;bottom:17px;left:18px}
+.photo-label small{font-size:9px;letter-spacing:1.5px;color:var(--lime)}
+.photo-label h3{font-size:16px;margin-top:5px;font-weight:600}
+.exp-counter{display:flex;justify-content:space-between;margin-top:20px;font-size:9px;letter-spacing:1.5px;color:#999}
+
+/* PRODUTOS */
+.catalog{background:var(--cream);color:var(--dark);padding:105px 0 115px}
+.catalog-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:45px}
+.catalog-heading .eyebrow:before{background:var(--orange)}
+.catalog-heading h2{font-family:var(--display);font-size:clamp(38px,5vw,67px);line-height:1;letter-spacing:-3px;margin-top:22px}
+.catalog-heading h2 span{color:#96988f}
+.catalog-heading p{font-size:12px;line-height:1.8;color:#777;max-width:220px}
+.product-gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.product{position:relative;overflow:hidden;background:#ccc;min-height:280px}
+.product:nth-child(1){grid-column:span 5;min-height:390px}
+.product:nth-child(2){grid-column:span 3;min-height:390px}
+.product:nth-child(3){grid-column:span 4;min-height:390px}
+.product:nth-child(n+4){grid-column:span 3;min-height:290px}
+.product img{transition:transform .9s}
+.product:hover img{transform:scale(1.07)}
+.product:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#000a)}
+.product-tag{position:absolute;top:14px;left:14px;z-index:2;background:var(--lime);color:var(--dark);padding:7px 9px;font-size:8px;letter-spacing:1px;text-transform:uppercase}
+.product-info{position:absolute;z-index:2;left:17px;right:15px;bottom:17px;color:white}
+.product-info small{font-size:9px;letter-spacing:1px;color:#ddd;text-transform:uppercase}
+.product-info h3{font-size:17px;font-weight:600;margin-top:5px;letter-spacing:-.3px}
+.product-info span{float:right;color:var(--lime)}
+.catalog-note{font-size:10px;color:#777;margin-top:17px;letter-spacing:1px}
+
+/* DETALHES */
+.detail{padding:100px 0;background:#dce0d4;color:var(--dark)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.detail-images{height:480px;position:relative}
+.detail-img-main{position:absolute;left:0;top:0;width:75%;height:88%;overflow:hidden}
+.detail-img-second{position:absolute;right:0;bottom:0;width:48%;height:48%;border:9px solid #dce0d4;overflow:hidden}
+.detail-sticker{position:absolute;right:0;top:25px;width:83px;height:83px;border-radius:50%;background:#738cff;color:white;display:grid;place-items:center;text-align:center;font-size:10px;font-weight:700;animation:float 4s infinite}
+.detail-copy .eyebrow:before{background:var(--orange)}
+.detail-copy h2{font-family:var(--display);font-size:clamp(38px,4.8vw,64px);line-height:1;letter-spacing:-3px;margin-top:25px}
+.detail-copy h2 span{color:#667d4e}
+.detail-copy p{font-size:13px;line-height:1.9;color:#62675e;max-width:420px;margin-top:22px}
+.detail-cta{display:inline-flex;gap:20px;margin-top:28px;border-bottom:1px solid;padding-bottom:10px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+
+/* HISTÓRIA */
+.timeline{padding:100px 0;background:var(--dark)}
+.timeline-grid{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+.timeline-visual{height:360px;position:relative;overflow:hidden}
+.timeline-visual img{filter:saturate(.7);transition:1s}
+.timeline-visual:hover img{filter:saturate(1)}
+.timeline-stamp{position:absolute;right:18px;bottom:18px;background:var(--lime);color:var(--dark);padding:12px 15px;font-size:9px;font-weight:700;letter-spacing:1px}
+.timeline-copy h2{font-family:var(--display);font-size:clamp(65px,8vw,105px);letter-spacing:-6px;line-height:1;color:var(--lime)}
+.timeline-copy h2 span{color:white}
+.timeline-copy h3{font-size:20px;margin-top:22px;font-weight:600}
+.timeline-copy p{font-size:13px;line-height:1.9;color:#aaa;max-width:420px;margin-top:14px}
+
+/* PALETA */
+.colorwall{background:#242729;padding:48px 0}
+.colorwall-top{display:flex;justify-content:space-between;margin-bottom:20px}
+.colorwall-top span{font-size:9px;letter-spacing:1.5px;color:#aaa}
+.colorchips{display:grid;grid-template-columns:repeat(8,1fr);height:85px;gap:7px}
+.chip{transition:.3s}
+.chip:hover{transform:translateY(-7px)}
+.chip:nth-child(1){background:#e6b5a1}
+.chip:nth-child(2){background:#c2ceac}
+.chip:nth-child(3){background:#6575a6}
+.chip:nth-child(4){background:#d8ef76}
+.chip:nth-child(5){background:#e7d6bd}
+.chip:nth-child(6){background:#bf6d5c}
+.chip:nth-child(7){background:#a4a8a1}
+.chip:nth-child(8){background:#e88ca3}
+
+/* CONTATO */
+.contact{background:var(--lime);color:var(--dark);padding:95px 0;position:relative;overflow:hidden}
+.contact:after{content:"RQ";position:absolute;right:-10px;bottom:-95px;font-family:var(--display);font-size:270px;font-weight:800;letter-spacing:-20px;color:#00000009}
+.contact-inner{position:relative;z-index:1}
+.contact .eyebrow:before{background:var(--dark)}
+.contact h2{font-family:var(--display);font-size:clamp(48px,7vw,90px);line-height:.98;letter-spacing:-5px;margin-top:28px}
+.contact h2 span{color:transparent;-webkit-text-stroke:1px var(--dark)}
+.contact-bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:38px}
+.contact-bottom p{font-size:13px;line-height:1.8;max-width:290px}
+.contact-button{background:var(--dark);color:white;padding:16px 21px;display:inline-flex;align-items:center;gap:28px;font-size:10px;letter-spacing:1px;text-transform:uppercase;transition:.3s}
+.contact-button:hover{background:white;color:var(--dark)}
+.contact-button b{font-size:18px}
+
+/* LOCALIZAÇÃO */
+.location{background:var(--cream);color:var(--dark);padding:80px 0}
+.location-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:9%;align-items:center}
+.location-copy .eyebrow:before{background:var(--orange)}
+.location-copy h2{font-family:var(--display);font-size:clamp(36px,4.5vw,58px);line-height:1;letter-spacing:-2.5px;margin-top:23px}
+.location-copy p{font-size:13px;line-height:1.9;color:#777;margin-top:18px}
+.location-copy a{display:inline-block;margin-top:19px;border-bottom:1px solid;padding-bottom:9px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.location-photo{height:310px;position:relative;overflow:hidden}
+.location-photo img{transition:1s}
+.location-photo:hover img{transform:scale(1.05)}
+.location-photo span{position:absolute;bottom:14px;left:14px;background:var(--lime);color:var(--dark);padding:10px;font-size:9px;font-weight:700}
+
+/* RODAPÉ */
+footer{background:#111314;padding:27px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+footer p{font-size:9px;color:#888}
+footer a:last-child{font-size:10px;letter-spacing:1px}
+
+/* WHATSAPP */
+.whatsapp{position:fixed;z-index:20;right:22px;bottom:22px;width:53px;height:53px;border-radius:50%;background:#20c66b;display:grid;place-items:center;box-shadow:0 7px 25px #0005;transition:.3s}
+.whatsapp:hover{transform:scale(1.1)}
+.whatsapp svg{width:25px;fill:white}
+.whatsapp:before{content:"";position:absolute;inset:-6px;border:1px solid #20c66b;border-radius:50%;animation:ring 2s infinite}
+@keyframes ring{to{transform:scale(1.5);opacity:0}}
+
+/* MOBILE */
+@media(max-width:850px){
+.nav{gap:17px}
+.exp-grid{grid-template-rows:230px 190px}
+}
+@media(max-width:650px){
+.wrap{width:88%}
+header{padding:18px 6%}
+.menu{display:block}
+.nav{display:none;position:absolute;top:65px;left:0;width:100%;background:var(--dark);padding:25px 7%;flex-direction:column;align-items:flex-start}
+.nav.active{display:flex}
+.hero{height:730px;min-height:650px;max-height:none}
+.hero-bg{background:linear-gradient(90deg,#151718d9,#15171845),linear-gradient(0deg,#1517189c,transparent 70%),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85') center/cover}
+.hero h1{font-size:clamp(54px,12vw,76px);letter-spacing:-3px}
+.hero-bottom{display:block;margin-top:25px}
+.hero-bottom p{margin-bottom:20px;font-size:12px}
+.hero-sticker{width:75px;height:75px;right:8%;bottom:9%}
+.hero-sticker strong{font-size:22px}
+.hero-side{font-size:8px}
+.intro,.experience,.catalog,.detail,.timeline{padding:75px 0}
+.intro-grid{display:block}
+.intro-big{font-size:43px;letter-spacing:-2px}
+.intro-copy{padding-top:28px}
+.intro-copy h3{font-size:19px}
+.intro-copy p{font-size:12px}
+.exp-heading{display:block}
+.exp-heading h2{font-size:39px;letter-spacing:-2px}
+.exp-heading p{margin-top:17px}
+.exp-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 190px;gap:8px}
+.exp-photo:nth-child(1){grid-column:1/3;grid-row:1}
+.exp-photo:nth-child(2){grid-column:1;grid-row:2}
+.exp-photo:nth-child(3){grid-column:2;grid-row:2/4}
+.exp-photo:nth-child(4){grid-column:1;grid-row:3}
+.photo-label{left:10px;bottom:11px}
+.photo-label h3{font-size:13px}
+.photo-label small{font-size:8px}
+.catalog-heading{display:block}
+.catalog-heading h2{font-size:43px;letter-spacing:-2px}
+.catalog-heading p{margin-top:15px}
+.product-gallery{grid-template-columns:1fr 1fr;gap:8px}
+.product:nth-child(n){grid-column:auto;min-height:230px}
+.product:nth-child(1){grid-column:1/3;min-height:300px}
+.product:nth-child(4){grid-column:1/3;min-height:250px}
+.product-info{left:11px;bottom:12px}
+.product-info h3{font-size:14px}
+.product-info small{font-size:8px}
+.product-tag{top:9px;left:9px;font-size:7px}
+.detail-grid{display:flex;flex-direction:column;gap:30px}
+.detail-images{height:340px;width:100%}
+.detail-copy h2{font-size:43px;letter-spacing:-2px}
+.detail-copy p{font-size:12px}
+.detail-sticker{width:70px;height:70px;font-size:9px}
+.timeline-grid{display:flex;flex-direction:column;gap:30px}
+.timeline-visual{width:100%;height:260px}
+.timeline-copy h2{font-size:76px}
+.timeline-copy h3{font-size:18px}
+.timeline-copy p{font-size:12px}
+.colorchips{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;height:145px}
+.colorwall-top span{font-size:8px}
+.contact{padding:75px 0}
+.contact h2{font-size:54px;letter-spacing:-3px}
+.contact-bottom{flex-direction:column;align-items:flex-start;gap:23px;margin-top:28px}
+.contact-bottom p{font-size:12px}
+.location{padding:65px 0}
+.location-grid{display:flex;flex-direction:column;gap:25px;align-items:stretch}
+.location-copy h2{font-size:42px}
+.location-photo{height:245px}
+footer{flex-direction:column;text-align:center;padding:25px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="#inicio" class="logo">
+<div class="logo-mark">RQ.</div>
+<div class="logo-name">TINTAS <span>/ CORES & ACABAMENTOS</span></div>
+</a>
+
+<button class="menu" id="menu" aria-label="Abrir menu">☰</button>
+
+<nav class="nav" id="nav">
+<a href="#experiencia">Inspiração</a>
+<a href="#catalogo">Produtos</a>
+<a href="#historia">A RQ Tintas</a>
+<a href="#localizacao">Localização</a>
+<a href="#contato" class="nav-cta">Fale com a RQ ↗</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+<div class="hero-bg"></div>
+<div class="hero-inner">
+<div class="hero-topline"><span class="live"></span>TINTAS · TEXTURAS · ACABAMENTOS</div>
+<h1>A ARTE<br>DE <span class="outline">CRIAR</span><br><span class="lime">AMBIENTES.</span></h1>
+<div class="hero-bottom">
+<p>Cores, texturas e acabamentos que valorizam cada espaço.</p>
+<a href="#catalogo" class="hero-button">Conheça nossos produtos <b>↘</b></a>
+</div>
+</div>
+<div class="hero-side">RQ TINTAS <span>●</span> SÃO PAULO / BRASIL</div>
+<div class="hero-sticker"><strong>2002</strong><small>Desde então</small></div>
+<div class="hero-index">01 — RQ TINTAS</div>
+</section>
+
+<div class="palette"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<section class="intro">
+<div class="wrap intro-grid">
+<div class="reveal">
+<div class="eyebrow">A essência da RQ</div>
+<h2 class="intro-big">COR,<br>MATÉRIA<br><span>E</span><br>PERSONALIDADE.</h2>
+</div>
+<div class="intro-copy reveal d1">
+<h3>Cada superfície tem seu potencial. O acabamento revela sua expressão.</h3>
+<p>Tintas, texturas e pedras naturais. Uma seleção de produtos para diferentes propostas de pintura e decoração.</p>
+<div class="intro-bottom"><strong>RQ.</strong><span>Fabricação própria<br>Desde 2002</span></div>
+</div>
+</div>
+</section>
+
+<section class="experience" id="experiencia">
+<div class="wrap">
+<div class="exp-heading reveal">
+<div>
+<div class="eyebrow">Inspiração e acabamento</div>
+<h2>AMBIENTES<br><span>COM IDENTIDADE.</span></h2>
+</div>
+<p>A escolha dos materiais faz toda a diferença na composição de um ambiente.</p>
+</div>
+
+<div class="exp-grid">
+<div class="exp-photo reveal">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85" alt="Ambiente contemporâneo" loading="lazy">
+<div class="photo-label"><small>01 / ARQUITETURA</small><h3>Elegância em cada detalhe.</h3></div>
+</div>
+<div class="exp-photo reveal d1">
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=850&q=85" alt="Detalhes de interiores" loading="lazy">
+<div class="photo-label"><small>02 / DESIGN</small><h3>Beleza atemporal.</h3></div>
+</div>
+<div class="exp-photo reveal d2">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85" alt="Projeto residencial" loading="lazy">
+<div class="photo-label"><small>03 / SUPERFÍCIES</small><h3>Texturas e personalidade.</h3></div>
+</div>
+<div class="exp-photo reveal d1">
+<img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=850&q=85" alt="Composição de materiais" loading="lazy">
+<div class="photo-label"><small>04 / COMPOSIÇÃO</small><h3>Harmonia visual.</h3></div>
+</div>
+</div>
+<div class="exp-counter"><span>RQ / CORES E ACABAMENTOS</span><span>TEXTURA · COR · FORMA</span></div>
+</div>
+</section>
+
+<section class="catalog" id="catalogo">
+<div class="wrap">
+<div class="catalog-heading reveal">
+<div>
+<div class="eyebrow">Nossa linha de produtos</div>
+<h2>MATÉRIAS<br><span>QUE INSPIRAM.</span></h2>
+</div>
+<p>Soluções em tintas, revestimentos e acabamentos decorativos.</p>
+</div>
+
+<div class="product-gallery">
+<a href="#contato" class="product reveal">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Ambiente com revestimento decorativo" loading="lazy">
+<span class="product-tag">01 / Revestimentos</span>
+<div class="product-info"><small>Texturas e revestimentos</small><h3>Textura & Grafiato <span>↗</span></h3></div>
+</a>
+<a href="#contato" class="product reveal d1">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=850&q=85" alt="Ambiente com pintura" loading="lazy">
+<span class="product-tag">02 / Pintura</span>
+<div class="product-info"><small>Linha de tintas</small><h3>Tinta Acrílica <span>↗</span></h3></div>
+</a>
+<a href="#contato" class="product reveal d2">
+<img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=850&q=85" alt="Acabamento de interiores" loading="lazy">
+<span class="product-tag">03 / Acabamento</span>
+<div class="product-info"><small>Linha de tintas</small><h3>Tinta Esmalte <span>↗</span></h3></div>
+</a>
+<a href="#contato" class="product reveal">
+<img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=850&q=85" alt="Projeto de interiores" loading="lazy">
+<span class="product-tag">04 / Superfícies</span>
+<div class="product-info"><small>Acabamentos</small><h3>Tinta para Gesso <span>↗</span></h3></div>
+</a>
+<a href="#contato" class="product reveal d1">
+<img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=850&q=85" alt="Piso e ambiente contemporâneo" loading="lazy">
+<span class="product-tag">05 / Pisos</span>
+<div class="product-info"><small>Linha de tintas</small><h3>Tinta para Piso <span>↗</span></h3></div>
+</a>
+<a href="#contato" class="product reveal d2">
+<img src="https://images.unsplash.com/photo-1615874694520-474822394e73?auto=format&fit=crop&w=850&q=85" alt="Detalhe de acabamento" loading="lazy">
+<span class="product-tag">06 / Efeitos</span>
+<div class="product-info"><small>Acabamento</small><h3>Liquibrilho <span>↗</span></h3></div>
+</a>
+<a href="#contato" class="product reveal">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=850&q=85" alt="Ambiente decorativo" loading="lazy">
+<span class="product-tag">07 / Decorativo</span>
+<div class="product-info"><small>Géis decorativos</small><h3>Perolizado & Envelhecedor <span>↗</span></h3></div>
+</a>
+</div>
+<p class="catalog-note">TAMBÉM DISPONÍVEL: MASSA CORRIDA.</p>
+</div>
+</section>
+
+<section class="detail">
+<div class="wrap detail-grid">
+<div class="detail-images reveal">
+<div class="detail-img-main"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85" alt="Ambiente decorativo" loading="lazy"></div>
+<div class="detail-img-second"><img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=700&q=85" alt="Detalhe de decoração" loading="lazy"></div>
+<div class="detail-sticker">DESIGN<br>& DETALHE</div>
+</div>
+<div class="detail-copy reveal d1">
+<div class="eyebrow">Acabamentos decorativos</div>
+<h2>A SOFISTICAÇÃO<br>ESTÁ NOS<br><span>DETALHES.</span></h2>
+<p>Texturas, grafiatos, gel perolizado e gel envelhecedor. Acabamentos para dar personalidade a cada superfície.</p>
+<a href="#contato" class="detail-cta">Conheça nossa linha ↗</a>
+</div>
+</div>
+</section>
+
+<section class="timeline" id="historia">
+<div class="wrap timeline-grid">
+<div class="timeline-visual reveal">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85" alt="Ambiente contemporâneo" loading="lazy">
+<div class="timeline-stamp">FABRICAÇÃO PRÓPRIA</div>
+</div>
+<div class="timeline-copy reveal d1">
+<div class="eyebrow">Nossa trajetória</div>
+<h2>2002<span>—</span></h2>
+<h3>Uma história de qualidade.</h3>
+<p>Desde 2002, a RQ Tintas atua no segmento de tintas, texturas e pedras naturais. Com fabricação própria e duas lojas para atender você.</p>
+</div>
+</div>
+</section>
+
+<section class="colorwall">
+<div class="wrap">
+<div class="colorwall-top"><span>RQ / PALETA DE INSPIRAÇÃO</span><span>CORES · TONS · COMPOSIÇÕES</span></div>
+<div class="colorchips">
+<div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div>
+<div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contato">
+<div class="wrap contact-inner reveal">
+<div class="eyebrow">RQ Tintas · São Paulo</div>
+<h2>SEU PROJETO<br><span>MERECE</span><br>O MELHOR.</h2>
+<div class="contact-bottom">
+<p>Encontre os produtos ideais para o seu próximo projeto.</p>
+<a href="#" class="contact-button whatsapp-link">Fale com a RQ Tintas <b>↗</b></a>
+</div>
+</div>
+</section>
+
+<section class="location" id="localizacao">
+<div class="wrap location-grid">
+<div class="location-copy reveal">
+<div class="eyebrow">Nossa localização</div>
+<h2>VISITE<br>A RQ TINTAS.</h2>
+<p>Av. Kumaki Aoki, 364<br>São Miguel Paulista<br>São Paulo — SP</p>
+<a href="https://www.google.com/maps/search/?api=1&query=Av.+Kumaki+Aoki+364+Sao+Miguel+Paulista+Sao+Paulo" target="_blank" rel="noopener">Ver localização ↗</a>
+</div>
+<a class="location-photo reveal d1" href="https://www.google.com/maps/search/?api=1&query=Av.+Kumaki+Aoki+364+Sao+Miguel+Paulista+Sao+Paulo" target="_blank" rel="noopener">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" alt="Arquitetura e interiores" loading="lazy">
+<span>RQ TINTAS / SÃO MIGUEL PAULISTA ↗</span>
+</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+<a href="#inicio" class="logo"><div class="logo-mark">RQ.</div><div class="logo-name">TINTAS</div></a>
+<p>© <span id="year"></span> RQ Tintas. Todos os direitos reservados.</p>
+<a href="https://www.instagram.com/rqtintassp/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+</footer>
+
+<a href="#" class="whatsapp whatsapp-link" aria-label="WhatsApp RQ Tintas">
+<svg viewBox="0 0 32 32">
+<path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.1 15.1 0 1 0 16 .8zm0 27.5a12.4 12.4 0 0 1-6.3-1.7l-.5-.3-4.4 1.2L6 23.2l-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.6-1.2-.4-.2-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.3-2.9-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.8 4.3 6.8 6 .9.4 1.6.7 2.1.8.9.3 1.7.3 2.3.2.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+</svg>
+</a>
+
+<script>
+const WHATSAPP_NUMBER="55DDDNUMERO";
+const message=encodeURIComponent("Olá! Conheci a RQ Tintas pelo site e gostaria de informações sobre os produtos.");
+const validNumber=/^55\d{10,11}$/.test(WHATSAPP_NUMBER);
+
+document.querySelectorAll(".whatsapp-link").forEach(link=>{
+link.href=validNumber?`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`:"https://www.instagram.com/rqtintassp/";
+});
+
+const menu=document.getElementById("menu");
+const nav=document.getElementById("nav");
+menu.addEventListener("click",()=>{
+nav.classList.toggle("active");
+menu.textContent=nav.classList.contains("active")?"×":"☰";
+});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+nav.classList.remove("active");
+menu.textContent="☰";
+}));
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
